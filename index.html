@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Junaid Portfolio</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.1/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://unpkg.com/aos@next/dist/aos.css" />
+</head>
+<body>
+    <!-- Theme toggle button -->
+    <div class="theme-toggle">
+        <i class="fa-solid fa-moon" id="theme-icon"></i>
+    </div>
+
+    <!-- Navbar -->
+    <nav>
+        <div class="nav-container">
+            <div class="logo" data-aos="zoom-in" data-aos-duration="1000">
+                &lt;/&gt; Junaid Akhtar Choudhury
+            </div>
+            <div class="links">
+                <div class="link" data-aos="fade-up" data-aos-duration="1000"><a href="#about">About Me</a></div>
+                <div class="link" data-aos="fade-up" data-aos-duration="1000"><a href="#projects">Projects</a></div>
+                <div class="link contact-btn" data-aos="fade-up" data-aos-duration="1000"><a href="#contact">Contact</a></div>
+            </div>
+            <i class="fa-solid fa-bars hamburg" onclick="hamburg()"></i>
+        </div>
+
+        <!-- Mobile dropdown -->
+        <div class="dropdown">
+            <div class="links">
+                <a href="#about">About Me</a>
+                <a href="#projects">Projects</a>
+                <a href="#contact">Contact</a>
+                <i class="fa-solid fa-xmark cancel" onclick="cancel()"></i>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Main Section -->
+    <section class="main-section">
+        <div class="main-container">
+            <div class="content">
+                <h1 data-aos="fade-left" data-aos-duration="1000">Hey, I'm <span>Junaid</span></h1>
+                <div class="typewriter" data-aos="fade-right" data-aos-duration="1000">I'm a <span></span></div>
+                <p data-aos="flip-up" data-aos-duration="1000">
+                    Aspiring Gamer | Editor | Designer
+                </p>
+                <div class="btn" data-aos="zoom-out-left" data-aos-duration="1000">
+                    <button>Power-Up CV</button>
+                </div>
+                <div class="social-links" data-aos="flip-down" data-aos-duration="1000">
+                    <a href="#"><i class="fa-brands fa-github"></i></a>
+                    <a href="#"><i class="fa-brands fa-discord"></i></a>
+                    <a href="#"><i class="fa-brands fa-youtube"></i></a>
+                    <a href="#"><i class="fa-brands fa-twitter"></i></a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Me -->
+    <section id="about" class="about-section">
+        <h2>About Me</h2>
+        <p>
+            I’m a 10th-grade student passionate about gaming, video editing, and digital design. I enjoy creating engaging content, designing graphics, and exploring new ideas to bring my projects to life.
+        </p>
+    </section>
+
+    <!-- Projects -->
+    <section id="projects" class="projects-section">
+        <h2>Projects</h2>
+        <div class="projects-container">
+            <div class="project-card">Project 1</div>
+            <div class="project-card">Project 2</div>
+            <div class="project-card">Project 3</div>
+        </div>
+    </section>
+
+    <!-- Contact -->
+    <section id="contact" class="contact-section">
+        <h2>Contact Me</h2>
+        <p>Email: junaidakchy@gmail.com</p>
+        <p>Discord: @junaidfrr</p>
+    </section>
+
+    <script src="https://unpkg.com/aos@next/dist/aos.js"></script>
+    <script>
+        AOS.init({offset:0});
+
+        // Hamburger
+        function hamburg(){
+            document.querySelector(".dropdown").style.transform = "translateY(0)";
+        }
+        function cancel(){
+            document.querySelector(".dropdown").style.transform = "translateY(-100%)";
+        }
+
+        // Typewriter
+        const typewriter = document.querySelector(".typewriter span");
+        const words = ["Gamer", "Editor", "Designer"];
+        let i = 0, j = 0, isDeleting = false;
+        function type() {
+            if(i >= words.length) i = 0;
+            const currentWord = words[i];
+            typewriter.textContent = currentWord.slice(0, j);
+
+            if(!isDeleting){
+                if(j < currentWord.length) j++;
+                else { isDeleting = true; setTimeout(type, 1000); return; }
+            } else{
+                if(j > 0) j--;
+                else { isDeleting = false; i++; }
+            }
+            setTimeout(type, isDeleting ? 100 : 200);
+        }
+        type();
+
+        // Dark/Light theme toggle
+        const themeIcon = document.getElementById('theme-icon');
+        themeIcon.addEventListener('click', () => {
+            document.body.classList.toggle('dark-theme');
+            themeIcon.classList.toggle('fa-sun');
+            themeIcon.classList.toggle('fa-moon');
+        });
+    </script>
+</body>
+</html>
